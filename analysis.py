@@ -117,9 +117,9 @@ if "--stability" in sys.argv:
     r = []
     for u, v in GroupShuffleSplit(100, test_size=.25, random_state=0).split(X, y, df.driver_number):
         mae = lambda p, k=slice(None): np.abs(y[v][k] - (p[k] if np.ndim(p) else p)).mean()
-        p = forest().fit(A[u], y[u]).predict(A[v]); lr = make_pipeline(StandardScaler(), LinearRegression()).fit(X.iloc[u], y[u]).predict(X.iloc[v])
+        p = forest().fit(A[u], y[u]).predict(A[v]); lr = make_pipeline(StandardScaler(), LinearRegression()).fit(A[u], y[u]).predict(A[v])
         dt = DecisionTreeRegressor(max_depth=5, min_samples_leaf=10, random_state=SEED).fit(A[u], y[u]).predict(A[v])
-        k = ordinary[v]; uo = u[ordinary[u]]; po = forest().fit(A[uo], y[uo]).predict(X.iloc[v])
+        k = ordinary[v]; uo = u[ordinary[u]]; po = forest().fit(A[uo], y[uo]).predict(A[v])
         r.append((mae(p), mae(dt), mae(lr), mae(y[u].mean()), mae(np.median(y[u])), mae(p, k), mae(np.median(y[u]), k), mae(po, k), mae(np.median(y[uo]), k)))
     r = pd.DataFrame(r, columns=["forest", "tree", "linear", "mean", "median", "forest|ord", "median|ord", "forest_ord|ord", "median_ord|ord"])
     print("100 driver splits, MAE\n", r.describe().loc[["mean", "std"]].round(2).T)
@@ -167,7 +167,7 @@ u.set(xlabel="Lap number", ylabel="Lap time (s)", xlim=(0, 52), ylim=(84, 119));
 # correlation matrix (wind speed and pressure entries from the merged weather file)
 L = ["Lap time", "Tyre age", "Lap number", "Track temp.", "Air temp.", "Humidity", "Wind speed", "Pressure"]
 C = np.array([[1,-.17,-.13,.14,-.04,-.05,0,.10],[-.17,1,.63,-.45,.52,-.01,.03,-.34],[-.13,.63,1,-.71,.71,-.04,-.06,-.69],[.14,-.45,-.71,1,-.15,-.18,.12,.42],
-              [-.04,.52,.71,-.15,1,-.13,.17,.20,-.49],[ -.05,-.01,-.04,-.18,-.13,1,.20,.03],[0,.03,-.06,.12,.17,.20,1,-.07],[.10,-.34,-.69,.42,-.49,.03,-.07,1]])
+              [-.04,.52,.71,-.15,1,-.13,.17,-.49],[ -.05,-.01,-.04,-.18,-.13,1,.20,.03],[0,.03,-.06,.12,.17,.20,1,-.07],[.10,-.34,-.69,.42,-.49,.03,-.07,1]])
 from matplotlib.colors import LinearSegmentedColormap
 cm = LinearSegmentedColormap.from_list("d", ["#1757ac", "#84b9f3", "#f3f3f3", "#f5a48a", "#b3282a"])
 f, u = plt.subplots(figsize=(4.3, 3.1)); M = np.where(np.tril(np.ones_like(C), -1) > 0, C, np.nan)[1:, :-1]
