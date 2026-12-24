@@ -32,14 +32,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Create a readable CSV copy of the processed dataset
+        run: gzip -dc data/monza_laps.csv.gz > data/monza_laps.csv
+
       - name: Run analysis and generate figures
         run: python analysis.py
 
-      - name: Commit generated figures
+      - name: Commit processed dataset and generated figures
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add figures/*.pdf
+          git add data/monza_laps.csv figures/*.pdf
           if git diff --cached --quiet; then
             echo "No figure changes to commit."
           else
