@@ -27,7 +27,7 @@ from sklearn.tree import DecisionTreeRegressor
 
 SEED = 42
 NUM = ["tyre_age", "lap_number", "track_temperature", "air_temperature", "humidity", "driver_number"]
-df = pd.read_csv("data/monza_laps.csv")
+df = pd.read_csv("data/monza_laps.csv.gz")
 y = df.lap_duration.values
 X = df[NUM + ["compound"]]
 out, inn, lap1 = df.is_pit_out_lap.values, df.is_pit_in_lap.values, (df.lap_number == 1).values
