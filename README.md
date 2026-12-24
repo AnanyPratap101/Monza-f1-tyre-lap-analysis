@@ -2,7 +2,7 @@
 
 Code and supporting data for a study of lap-time performance and tyre characteristics during the 2023 Italian Grand Prix at Monza.
 
-**Research context:** *Frontiers in Science, Technology, and Sustainable Innovation*; Department of Mechanical Engineering, The National Institute of Engineering (NIE), Mysuru. Faculty guide: Dr. Latha B M.
+**Research context:** *Frontiers in Science, Technology, and Sustainable Innovation*; Department of Mechanical Engineering, The National Institute of Engineering (NIE), Mysuru.
 
 ## Project attribution
 
