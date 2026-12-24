@@ -59,7 +59,7 @@ To run the optional stability analysis:
 python analysis.py --stability
 ```
 
-The scripts print analysis results and generate PDF figures in `figures/`. The processed dataset included in the repository allows `analysis.py` to be run directly. Run `build_table.py` to retrieve the API data and rebuild the processed table.
+The processed 948-lap dataset is stored at `data/monza_laps.csv.gz`. GitHub Actions runs `analysis.py` when the analysis code or data changes and commits the seven PDF figures into `figures/`. You can also run the script locally to regenerate them. Run `build_table.py` to retrieve the API data and rebuild the processed table.
 
 ## Licensing
 
